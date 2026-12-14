@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Parking - Deteksi Slot Parkir</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Smart Parking</h1>
+      <p class="subtitle">Deteksi slot parkir kosong / terisi dengan deep learning</p>
+    </div>
+    <div id="status" class="status status-loading">Memeriksa model…</div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <section class="step">
+        <h2><span class="num">1</span> Unggah foto</h2>
+        <label id="dropzone" class="dropzone" for="imageInput">
+          <input id="imageInput" type="file" accept="image/*" hidden>
+          <strong>Klik atau seret foto ke sini</strong>
+          <span>Foto parkiran utuh, atau foto satu slot</span>
+        </label>
+        <button id="sampleBtn" class="btn btn-wide" type="button">Coba foto contoh (PKLot)</button>
+        <p id="imageInfo" class="hint"></p>
+      </section>
+
+      <section class="step">
+        <h2><span class="num">2</span> Pilih model</h2>
+        <select id="modelSelect"></select>
+        <p id="modelInfo" class="hint"></p>
+      </section>
+
+      <section class="step">
+        <h2><span class="num">3</span> Tentukan slot parkir</h2>
+        <p class="hint">
+          Seret mouse di atas foto untuk menggambar kotak setiap slot.
+          Klik kanan pada kotak untuk menghapusnya.
+          Tanpa slot, seluruh foto dianggap sebagai <b>satu</b> slot.
+        </p>
+        <div class="slot-count"><span id="slotCount">0</span> slot</div>
+        <div class="btn-grid">
+          <button id="undoBtn" class="btn" type="button">Hapus terakhir</button>
+          <button id="clearBtn" class="btn" type="button">Hapus semua</button>
+          <button id="saveSlotsBtn" class="btn" type="button">Simpan slot</button>
+          <label class="btn" for="slotsInput">Muat slot
+            <input id="slotsInput" type="file" accept=".json,application/json" hidden>
+          </label>
+        </div>
+        <label class="btn btn-wide" for="cocoInput">Ambil slot dari anotasi COCO
+          <input id="cocoInput" type="file" accept=".json,application/json" hidden>
+        </label>
+        <p class="hint">File <code>_annotations.coco.json</code> dari dataset. Nama foto yang diunggah harus sama dengan <code>file_name</code> di anotasi.</p>
+      </section>
+
+      <button id="analyzeBtn" class="btn btn-primary" type="button" disabled>Analisis</button>
+      <p id="message" class="message" role="status"></p>
+    </aside>
+
+    <section class="viewer">
+      <div class="summary">
+        <div class="card card-empty">
+          <span class="card-label">Tersedia</span>
+          <span id="emptyCount" class="card-value">–</span>
+        </div>
+        <div class="card card-occupied">
+          <span class="card-label">Terisi</span>
+          <span id="occupiedCount" class="card-value">–</span>
+        </div>
+        <div class="card">
+          <span class="card-label">Total slot</span>
+          <span id="totalCount" class="card-value">–</span>
+        </div>
+        <div id="gtCard" class="card" hidden>
+          <span class="card-label">Cocok dengan anotasi</span>
+          <span id="gtValue" class="card-value">–</span>
+        </div>
+      </div>
+
+      <div id="canvasWrap" class="canvas-wrap">
+        <div id="placeholder" class="placeholder">Belum ada foto</div>
+        <canvas id="canvas" hidden></canvas>
+      </div>
+      <div class="legend">
+        <span><i class="dot dot-empty"></i>Kosong</span>
+        <span><i class="dot dot-occupied"></i>Terisi</span>
+        <span><i class="dot dot-pending"></i>Belum dianalisis</span>
+        <span id="hoverInfo" class="hover-info"></span>
+      </div>
+
+      <details id="detail" class="detail" hidden>
+        <summary>Detail per slot</summary>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Prediksi</th><th>Keyakinan</th><th>P(terisi)</th><th>Anotasi</th><th>Kotak [x, y, w, h]</th></tr>
+          </thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </details>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

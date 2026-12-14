@@ -1,0 +1,90 @@
+Device: cpu | torch threads: 8 | dataset: C:\Users\Edwin\Downloads\Proyek Deep Learning
+[train] memotong slot dari 8,502 foto ...
+[train] 68,016 slot (empty 34,821 / occupied 33,195) dalam 25 detik
+[valid] memotong slot dari 2,424 foto ...
+[valid] 14,544 slot (empty 7,141 / occupied 7,403) dalam 16 detik
+[test] memotong slot dari 1,216 foto ...
+[test] 70,684 slot (empty 36,584 / occupied 34,100) dalam 15 detik
+
+=== MobileNetV2 (transfer learning) ===
+  epoch 1/5  step 100/532  loss 0.2493  acc 0.9260  247 img/s  sisa 3.7 menit
+  epoch 1/5  step 200/532  loss 0.1685  acc 0.9511  246 img/s  sisa 2.9 menit
+  epoch 1/5  step 300/532  loss 0.1382  acc 0.9603  251 img/s  sisa 2.0 menit
+  epoch 1/5  step 400/532  loss 0.1196  acc 0.9654  254 img/s  sisa 1.1 menit
+  epoch 1/5  step 500/532  loss 0.1091  acc 0.9682  257 img/s  sisa 0.3 menit
+  epoch 1/5  step 532/532  loss 0.1061  acc 0.9690  258 img/s  sisa 0.0 menit
+  epoch 1: train acc 0.9690 | valid loss 0.0518 acc 0.9843 (277 dtk)  <- terbaik, disimpan
+  epoch 2/5  step 100/532  loss 0.0536  acc 0.9810  237 img/s  sisa 3.9 menit
+  epoch 2/5  step 200/532  loss 0.0527  acc 0.9819  251 img/s  sisa 2.8 menit
+  epoch 2/5  step 300/532  loss 0.0534  acc 0.9813  255 img/s  sisa 1.9 menit
+  epoch 2/5  step 400/532  loss 0.0524  acc 0.9816  258 img/s  sisa 1.1 menit
+  epoch 2/5  step 500/532  loss 0.0532  acc 0.9813  258 img/s  sisa 0.3 menit
+  epoch 2/5  step 532/532  loss 0.0533  acc 0.9813  258 img/s  sisa 0.0 menit
+  epoch 2: train acc 0.9813 | valid loss 0.0478 acc 0.9844 (276 dtk)  <- terbaik, disimpan
+  epoch 3/5  step 100/532  loss 0.0444  acc 0.9832  271 img/s  sisa 3.4 menit
+  epoch 3/5  step 200/532  loss 0.0443  acc 0.9827  275 img/s  sisa 2.6 menit
+  epoch 3/5  step 300/532  loss 0.0433  acc 0.9828  274 img/s  sisa 1.8 menit
+  epoch 3/5  step 400/532  loss 0.0435  acc 0.9830  275 img/s  sisa 1.0 menit
+  epoch 3/5  step 500/532  loss 0.0435  acc 0.9829  275 img/s  sisa 0.2 menit
+  epoch 3/5  step 532/532  loss 0.0437  acc 0.9829  275 img/s  sisa 0.0 menit
+  epoch 3: train acc 0.9829 | valid loss 0.0458 acc 0.9845 (261 dtk)  <- terbaik, disimpan
+  epoch 4/5  step 100/532  loss 0.0360  acc 0.9845  271 img/s  sisa 3.4 menit
+  epoch 4/5  step 200/532  loss 0.0367  acc 0.9851  272 img/s  sisa 2.6 menit
+  epoch 4/5  step 300/532  loss 0.0365  acc 0.9851  273 img/s  sisa 1.8 menit
+  epoch 4/5  step 400/532  loss 0.0358  acc 0.9854  272 img/s  sisa 1.0 menit
+  epoch 4/5  step 500/532  loss 0.0364  acc 0.9853  272 img/s  sisa 0.2 menit
+  epoch 4/5  step 532/532  loss 0.0369  acc 0.9850  272 img/s  sisa 0.0 menit
+  epoch 4: train acc 0.9850 | valid loss 0.0436 acc 0.9837 (264 dtk)
+  epoch 5/5  step 100/532  loss 0.0312  acc 0.9877  269 img/s  sisa 3.4 menit
+  epoch 5/5  step 200/532  loss 0.0315  acc 0.9878  270 img/s  sisa 2.6 menit
+  epoch 5/5  step 300/532  loss 0.0309  acc 0.9879  273 img/s  sisa 1.8 menit
+  epoch 5/5  step 400/532  loss 0.0306  acc 0.9879  274 img/s  sisa 1.0 menit
+  epoch 5/5  step 500/532  loss 0.0298  acc 0.9880  275 img/s  sisa 0.2 menit
+  epoch 5/5  step 532/532  loss 0.0302  acc 0.9879  275 img/s  sisa 0.0 menit
+  epoch 5: train acc 0.9879 | valid loss 0.0448 acc 0.9856 (260 dtk)  <- terbaik, disimpan
+
+[MobileNetV2 (transfer learning)] TEST (70,684 slot): accuracy 0.9787  precision 0.9667  recall 0.9900  F1 0.9782  ROC-AUC 0.9962
+  confusion matrix [[TN, FP], [FN, TP]] = [[35423, 1161], [342, 33758]]
+
+=== Custom CNN (baseline) ===
+  epoch 1/5  step 100/532  loss 0.2394  acc 0.9330  499 img/s  sisa 1.8 menit
+  epoch 1/5  step 200/532  loss 0.1753  acc 0.9512  497 img/s  sisa 1.4 menit
+  epoch 1/5  step 300/532  loss 0.1511  acc 0.9582  497 img/s  sisa 1.0 menit
+  epoch 1/5  step 400/532  loss 0.1372  acc 0.9623  498 img/s  sisa 0.6 menit
+  epoch 1/5  step 500/532  loss 0.1293  acc 0.9644  496 img/s  sisa 0.1 menit
+  epoch 1/5  step 532/532  loss 0.1270  acc 0.9650  496 img/s  sisa 0.0 menit
+  epoch 1: train acc 0.9650 | valid loss 0.0904 acc 0.9735 (148 dtk)  <- terbaik, disimpan
+  epoch 2/5  step 100/532  loss 0.0897  acc 0.9746  497 img/s  sisa 1.9 menit
+  epoch 2/5  step 200/532  loss 0.0899  acc 0.9741  497 img/s  sisa 1.4 menit
+  epoch 2/5  step 300/532  loss 0.0889  acc 0.9745  495 img/s  sisa 1.0 menit
+  epoch 2/5  step 400/532  loss 0.0864  acc 0.9753  493 img/s  sisa 0.6 menit
+  epoch 2/5  step 500/532  loss 0.0857  acc 0.9753  489 img/s  sisa 0.1 menit
+  epoch 2/5  step 532/532  loss 0.0857  acc 0.9753  487 img/s  sisa 0.0 menit
+  epoch 2: train acc 0.9753 | valid loss 0.0639 acc 0.9802 (151 dtk)  <- terbaik, disimpan
+  epoch 3/5  step 100/532  loss 0.0795  acc 0.9760  494 img/s  sisa 1.9 menit
+  epoch 3/5  step 200/532  loss 0.0760  acc 0.9775  498 img/s  sisa 1.4 menit
+  epoch 3/5  step 300/532  loss 0.0761  acc 0.9771  495 img/s  sisa 1.0 menit
+  epoch 3/5  step 400/532  loss 0.0780  acc 0.9769  494 img/s  sisa 0.6 menit
+  epoch 3/5  step 500/532  loss 0.0769  acc 0.9771  496 img/s  sisa 0.1 menit
+  epoch 3/5  step 532/532  loss 0.0767  acc 0.9772  496 img/s  sisa 0.0 menit
+  epoch 3: train acc 0.9772 | valid loss 0.0623 acc 0.9800 (148 dtk)
+  epoch 4/5  step 100/532  loss 0.0716  acc 0.9780  493 img/s  sisa 1.9 menit
+  epoch 4/5  step 200/532  loss 0.0708  acc 0.9779  496 img/s  sisa 1.4 menit
+  epoch 4/5  step 300/532  loss 0.0704  acc 0.9779  497 img/s  sisa 1.0 menit
+  epoch 4/5  step 400/532  loss 0.0692  acc 0.9787  498 img/s  sisa 0.6 menit
+  epoch 4/5  step 500/532  loss 0.0703  acc 0.9783  497 img/s  sisa 0.1 menit
+  epoch 4/5  step 532/532  loss 0.0712  acc 0.9780  497 img/s  sisa 0.0 menit
+  epoch 4: train acc 0.9780 | valid loss 0.0566 acc 0.9818 (148 dtk)  <- terbaik, disimpan
+  epoch 5/5  step 100/532  loss 0.0690  acc 0.9775  490 img/s  sisa 1.9 menit
+  epoch 5/5  step 200/532  loss 0.0689  acc 0.9777  490 img/s  sisa 1.4 menit
+  epoch 5/5  step 300/532  loss 0.0682  acc 0.9780  487 img/s  sisa 1.0 menit
+  epoch 5/5  step 400/532  loss 0.0672  acc 0.9785  488 img/s  sisa 0.6 menit
+  epoch 5/5  step 500/532  loss 0.0672  acc 0.9786  490 img/s  sisa 0.1 menit
+  epoch 5/5  step 532/532  loss 0.0671  acc 0.9785  490 img/s  sisa 0.0 menit
+  epoch 5: train acc 0.9785 | valid loss 0.0547 acc 0.9827 (150 dtk)  <- terbaik, disimpan
+
+[Custom CNN (baseline)] TEST (70,684 slot): accuracy 0.9730  precision 0.9492  recall 0.9974  F1 0.9727  ROC-AUC 0.9931
+  confusion matrix [[TN, FP], [FN, TP]] = [[34764, 1820], [87, 34013]]
+
+Selesai. Model dan grafik tersimpan di C:\Users\Edwin\Project\smart-parking-web\models
+EXIT 0
